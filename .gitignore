@@ -1,0 +1,90 @@
+# Visual Studio intermediate files
+*.obj
+*.pch
+*.pdb
+*.ipch
+*.idb
+*.class
+*.ilk
+*.sbr
+*.tlh
+*.tli
+*.tmp
+*.log
+*.vspscc
+*.vssscc
+*.cache
+*.db
+*.opendb
+*.VC.db
+*.VC.opendb
+
+# Build directories
+[Bb]in/
+[Oo]bj/
+Debug/
+Debug*/
+Release/
+Release*/
+x64/
+x86/
+ARM/
+ARM64/
+[Aa][Rr][Mm]/
+
+# Visual Studio folders
+.vs/
+
+# User-specific files
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.VC.VC.opendb
+
+# Generated files
+*.idb
+*.ipch
+*.tlog/
+*.lastbuildstate
+*.builds
+
+# CMake files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Misc
+*.exe
+*.dll
+*.lib
+*.app
+*.ilk
+*.obj
+*.o
+*.a
+*.lo
+*.la
+*.lai
+*.log
+*.tmp
+*.swp
+.*.swp
+*~
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Package directories
+.vscode/
+
+# Ignore generated packaging files
+*.zip
+*.tar.gz
+*.tar.bz2
+*.7z
+*.rar

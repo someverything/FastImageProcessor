@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Rustam\source\repos\FastImageProcessor\build\CMakeFiles\d494754b90f9d126901f80625a379b38\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{DF4EE0BD-CD2A-3A85-BF94-E8A0D129D5FF}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
