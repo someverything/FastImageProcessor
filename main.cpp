@@ -11,9 +11,7 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "include/stb_image_write.h"
 
-// ==========================================
-// 1. СТРУКТУРЫ ДАННЫХ
-// ==========================================
+
 struct Image {
     unsigned char* data = nullptr;
     int width = 0;
@@ -27,9 +25,7 @@ struct Image {
     }
 };
 
-// ==========================================
-// 2. БИБЛИОТЕКА ФИЛЬТРОВ (KERNELS)
-// ==========================================
+
 const std::map<std::string, std::vector<float>> filters = {
     {"blur", {
         1.0f/9, 1.0f/9, 1.0f/9,
@@ -41,23 +37,19 @@ const std::map<std::string, std::vector<float>> filters = {
         -1.0f,  8.0f, -1.0f,
         -1.0f, -1.0f, -1.0f
     }},
-    {"sharpen", { // Делает картинку резкой
+    {"sharpen", {
          0.0f, -1.0f,  0.0f,
         -1.0f,  5.0f, -1.0f,
          0.0f, -1.0f,  0.0f
     }},
-    {"emboss", { // Эффект 3D-тиснения (выдавливания)
+    {"emboss", {
         -2.0f, -1.0f,  0.0f,
         -1.0f,  1.0f,  1.0f,
          0.0f,  1.0f,  2.0f
     }}
 };
 
-// ==========================================
-// 3. АЛГОРИТМЫ ОБРАБОТКИ
-// ==========================================
 
-// Перевод в Ч/Б (опциональный шаг)
 void ConvertToGrayscale(Image& img) {
     int totalPixels = img.width * img.height;
     if (img.channels < 3) return;
@@ -76,7 +68,6 @@ void ConvertToGrayscale(Image& img) {
     }
 }
 
-// Многопоточная свертка
 void ApplyConvolutionParallel(Image& img, const std::vector<float>& kernel) {
     int width = img.width;
     int height = img.height;
@@ -137,11 +128,7 @@ void ApplyConvolutionParallel(Image& img, const std::vector<float>& kernel) {
     }
 }
 
-// ==========================================
-// 4. ГЛАВНАЯ ТОЧКА ВХОДА
-// ==========================================
 int main(int argc, char* argv[]) {
-    // 1. Проверяем, правильно ли пользователь запустил программу
     if (argc < 4) {
         std::cerr << "=========================================\n";
         std::cerr << "Fast Image Processor (HPC C++ Engine)\n";
@@ -177,13 +164,11 @@ int main(int argc, char* argv[]) {
 
     auto start_time = std::chrono::high_resolution_clock::now();
     
-    // 2. Применяем фильтр в зависимости от выбора пользователя
     if (filter_type == "grayscale") {
         std::cout << "[INFO] Applying Grayscale..." << std::endl;
         ConvertToGrayscale(img);
     } else {
         std::cout << "[INFO] Applying Convolution: " << filter_type << " ..." << std::endl;
-        // Для выделения границ лучше сначала сделать картинку Ч/Б
         if (filter_type == "edge" || filter_type == "emboss") {
             ConvertToGrayscale(img);
         }
