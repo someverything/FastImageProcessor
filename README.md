@@ -30,7 +30,7 @@ Tested on a multi-core CPU (Release Mode, `-O3` equivalent):
 
 ```bash
 # 1. Clone the repository
-git clone [https://github.com/someverything/FastImageProcessor.git](https://github.com/someverything/FastImageProcessor.git)
+git clone https://github.com/someverything/FastImageProcessor.git
 cd FastImageProcessor
 
 # 2. Generate build files
